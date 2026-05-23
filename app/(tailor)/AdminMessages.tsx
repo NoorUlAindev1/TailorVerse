@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
-    Animated,
-    ScrollView,
-    StyleSheet,
-    Text,
-    View
+  Animated,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View
 } from 'react-native'
 
 import { LinearGradient } from 'expo-linear-gradient'

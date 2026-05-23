@@ -5,15 +5,14 @@ import { getAuth } from "firebase/auth";
 import { getDatabase, push, ref, set } from "firebase/database";
 import React, { useEffect, useRef, useState } from "react";
 import {
-    Alert,
-    Animated,
-    Dimensions,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Alert,
+  Animated,
+  Dimensions, KeyboardAvoidingView, Platform, ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 
 import { COLORS } from "../theme/colors";
@@ -77,17 +76,43 @@ export default function ManualMeasurement() {
   }, []);
 
   //////////////////////////////////////////////////
+const measurementMap: any = {
+  Top: [
+    { key: "chest", label: "Chest Around", icon: "human-male" },
+    { key: "waist", label: "Waist Around", icon: "tape-measure" },
+    { key: "shoulder", label: "Shoulder Width", icon: "ruler" },
+    { key: "sleeve", label: "Sleeve Length", icon: "arm-flex" },
+    { key: "neck", label: "Neck Around", icon: "necklace" },
+    { key: "length", label: "Shirt Length", icon: "ruler" },
+    { key: "armhole", label: "Armhole", icon: "circle-outline" },
+    { key: "bicep", label: "Bicep", icon: "arm-flex" },
+  ],
 
-  const measurementMap: any = {
-    Top: [
-      { key: "chest", label: "Chest Around", icon: "human-male" },
-      { key: "waist", label: "Waist Around", icon: "tape-measure" },
-      { key: "shoulder", label: "Shoulder Width", icon: "ruler" },
-      { key: "sleeve", label: "Sleeve Length", icon: "arm-flex" },
-      { key: "neck", label: "Neck Around", icon: "necklace" },
-      { key: "length", label: "Garment Length", icon: "ruler" },
-    ],
-  };
+  Bottom: [
+    { key: "waist", label: "Waist", icon: "tape-measure" },
+    { key: "hip", label: "Hip", icon: "human" },
+    { key: "thigh", label: "Thigh", icon: "human-male" },
+    { key: "knee", label: "Knee", icon: "circle-outline" },
+    { key: "bottom", label: "Bottom Width", icon: "ruler" },
+    { key: "length", label: "Bottom Length", icon: "ruler" },
+    { key: "crotch", label: "Crotch Length", icon: "ruler" },
+  ],
+
+  "Full Suit": [
+    { key: "chest", label: "Chest Around", icon: "human-male" },
+    { key: "waist", label: "Waist Around", icon: "tape-measure" },
+    { key: "shoulder", label: "Shoulder Width", icon: "ruler" },
+    { key: "sleeve", label: "Sleeve Length", icon: "arm-flex" },
+    { key: "neck", label: "Neck Around", icon: "necklace" },
+    { key: "kameezLength", label: "Shirt Length", icon: "ruler" },
+    { key: "armhole", label: "Armhole", icon: "circle-outline" },
+
+    { key: "shalwarLength", label: "Bottom Length", icon: "ruler" },
+    { key: "hip", label: "Hip", icon: "human" },
+    { key: "thigh", label: "Thigh", icon: "human-male" },
+    { key: "bottom", label: "Bottom Width", icon: "ruler" },
+  ],
+};
 
   const fields = measurementMap[type] || measurementMap["Top"];
 
@@ -151,7 +176,10 @@ export default function ManualMeasurement() {
   //////////////////////////////////////////////////
 
   return (
-    <View style={{ flex: 1 }}>
+    <KeyboardAvoidingView
+  style={{ flex: 1 }}
+  behavior={Platform.OS === "ios" ? "padding" : "height"}
+>
       {/* 🔥 BUBBLES */}
       <View style={styles.bubbleContainer}>
         {bubbles.map((b, i) => {
@@ -203,7 +231,11 @@ export default function ManualMeasurement() {
         />
       </TouchableOpacity>
 
-      <ScrollView style={styles.container}>
+     <ScrollView
+  style={styles.container}
+  contentContainerStyle={{ paddingBottom: 120 }}
+  showsVerticalScrollIndicator={false}
+>
         <Text style={styles.heading}>CUSTOM FIT PROFILE</Text>
 
         {fields.map((field: any) => (
@@ -246,16 +278,19 @@ export default function ManualMeasurement() {
           onChangeText={setNotes}
         />
 
-        <TouchableOpacity onPress={goNext}>
-          <LinearGradient
-            colors={[COLORS.gradientStart, COLORS.gradientEnd]}
-            style={styles.gradientBtn}
-          >
-            <Text style={styles.gradientText}>Next</Text>
-          </LinearGradient>
-        </TouchableOpacity>
+
       </ScrollView>
-    </View>
+      <View style={styles.fixedBtn}>
+  <TouchableOpacity onPress={goNext}>
+    <LinearGradient
+      colors={[COLORS.gradientStart, COLORS.gradientEnd]}
+      style={styles.gradientBtn}
+    >
+      <Text style={styles.gradientText}>Next</Text>
+    </LinearGradient>
+  </TouchableOpacity>
+</View>
+  </KeyboardAvoidingView>
   );
 }
 
@@ -349,4 +384,10 @@ const styles = StyleSheet.create({
     position: "absolute",
     backgroundColor: COLORS.primaryLight,
   },
+  fixedBtn: {
+  position: "absolute",
+  bottom: 10,
+  left: 16,
+  right: 16,
+},
 });

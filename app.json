@@ -38,13 +38,13 @@
           }
         }
       ],
-    [  
-     "@stripe/stripe-react-native",
-    {
-      "merchantIdentifier": "merchant.com.tailorverse",
-      "enableGooglePay": true
-    }
-  ]
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.tailorverse",
+          "enableGooglePay": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,
@@ -55,6 +55,7 @@
       "eas": {
         "projectId": "1280d42a-3042-4f99-9b97-bce326d7a932"
       }
-    }
+    },
+    "owner": "nooreain_90"
   }
 }

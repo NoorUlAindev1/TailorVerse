@@ -1,20 +1,20 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useRouter } from "expo-router";
-import { getAuth, onAuthStateChanged, User } from "firebase/auth";
+import { getAuth, onAuthStateChanged, signOut, User } from "firebase/auth";
 import { getDatabase, onValue, ref, set } from "firebase/database";
 import React, { useEffect, useRef, useState } from "react";
 import {
-    Alert,
-    Animated,
-    Image,
-    Modal,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  Alert,
+  Animated,
+  Image,
+  Modal,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -38,6 +38,16 @@ const [currentOrder,setCurrentOrder] = useState<any>(null);
 const [myTailors,setMyTailors] = useState<any[]>([]);
 const [showDropdown,setShowDropdown] = useState(false);
 
+
+
+const handleLogout = async () => {
+  try {
+    await signOut(auth);
+    router.replace("/cuslogin"); 
+  } catch (error) {
+    Alert.alert("Error", "Logout failed");
+  }
+};
 ////////////////////////////////////////////////
 // LOAD USER + CHAT + ORDER
 ////////////////////////////////////////////////
@@ -51,7 +61,7 @@ Animated.timing(fadeAnim,{
 }).start();
 
 const unsubscribeAuth = onAuthStateChanged(auth,(user:User|null)=>{
-
+<View style={styles.rightHeader}></View>
 if(!user){
 setUserName("Customer");
 setUnreadCount(0);
@@ -146,6 +156,18 @@ return(
 </View>
 
 <View style={styles.rightHeader}>
+<TouchableOpacity
+  style={{
+    marginRight: 10,
+    backgroundColor: COLORS.primary,
+    padding: 8,
+    borderRadius: 20,
+    elevation: 3
+  }}
+  onPress={handleLogout}
+>
+  <MaterialCommunityIcons name="logout" size={22} color="#fff" />
+</TouchableOpacity>
 
 <TouchableOpacity
 style={styles.chatIconWrapper}
@@ -250,6 +272,7 @@ color="#fff"
 </LinearGradient>
 
 </TouchableOpacity>
+
 <TouchableOpacity
   style={styles.complaintCard}
   activeOpacity={0.85}
@@ -267,6 +290,23 @@ color="#fff"
 <View style={{height:110}}/>
 
 </ScrollView>
+{/* 🔥 AI FLOATING BUTTON */}
+<TouchableOpacity
+  activeOpacity={0.9}
+  onPress={() => router.push("/Chatbot")}
+  style={styles.aiFixed}
+>
+  <LinearGradient
+    colors={[COLORS.gradientStart, COLORS.gradientEnd]}
+    style={styles.aiBubble}
+  >
+    <MaterialCommunityIcons name="robot-outline" size={22} color="#fff" />
+    <View style={{ marginLeft: 6 }}>
+      <Text style={styles.aiText}>AI Tailor</Text>
+      <Text style={styles.aiSub}>Start Chat</Text>
+    </View>
+  </LinearGradient>
+</TouchableOpacity>
 
 <Modal visible={complaintModal} transparent animationType="fade">
   <TouchableOpacity
@@ -705,5 +745,37 @@ closeBtn: {
   backgroundColor: "#f2f2f2",
   borderRadius: 20,
   padding: 4
+},
+aiFloating: {
+  position: "absolute",
+  right: -10,
+  top: 40,
+},
+
+aiBubble: {
+  flexDirection: "row",
+  alignItems: "center",
+  paddingVertical: 10,
+  paddingHorizontal: 14,
+  borderRadius: 25,
+
+  elevation: 8,
+},
+
+aiText: {
+  color: "#fff",
+  fontSize: 12,
+  fontWeight: "bold",
+},
+
+aiSub: {
+  color: "#fff",
+  fontSize: 10,
+},
+aiFixed: {
+  position: "absolute",
+  right: 10,
+  top: 100, // adjust if needed
+  zIndex: 999,
 },
 });

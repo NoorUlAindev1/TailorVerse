@@ -5,13 +5,13 @@ import { getAuth } from "firebase/auth";
 import { getDatabase, onValue, ref, update } from "firebase/database";
 import React, { useEffect, useState } from "react";
 import {
-    FlatList,
-    Image,
-    SafeAreaView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  FlatList,
+  Image,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from "react-native";
 
 import Animated, { FadeInDown } from "react-native-reanimated";

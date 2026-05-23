@@ -4,14 +4,14 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Speech from "expo-speech";
 import React, { useEffect, useRef, useState } from "react";
 import {
-    Alert,
-    Animated,
-    Easing,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  Alert,
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 
 export default function ScanMeasurement() {
@@ -38,7 +38,7 @@ export default function ScanMeasurement() {
   const scanAnim = useRef(new Animated.Value(0)).current;
   const [isScanning,setIsScanning] = useState(false);
 
-const API_URL = "http://192.168.100.36:8000";
+const API_URL = "https://tailorverse-ai.onrender.com";
 
   useEffect(()=>{
     Speech.speak("چھ فٹ فاصلے پر سیدھا کھڑے ہوں، پورا جسم واضح نظر آئے",{language:"ur-PK"});

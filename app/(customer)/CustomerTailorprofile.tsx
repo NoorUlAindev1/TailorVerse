@@ -5,15 +5,15 @@ import { getAuth } from "firebase/auth";
 import { onValue, ref, update } from "firebase/database";
 import React, { useEffect, useState } from "react";
 import {
-    FlatList,
-    Image,
-    Modal,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  FlatList,
+  Image,
+  Modal,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from "react-native";
 import ImageViewer from "react-native-image-zoom-viewer";
 import { database } from "../firebaseConfig";
@@ -177,7 +177,7 @@ const openChat=()=>{
 if(!tailor) return;
 
 router.push({
-pathname:"/(customer)/CustomerChatList",
+pathname:"/(customer)/CustomerChat",
 params:{
 tailorId:tailor.id,
 tailorName:tailor.fullName || "",

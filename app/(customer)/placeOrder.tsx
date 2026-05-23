@@ -8,17 +8,17 @@ import { getDatabase, onValue, push, ref, set } from "firebase/database";
 import LottieView from "lottie-react-native";
 import React, { useEffect, useRef, useState } from "react";
 import {
-    Alert,
-    Animated,
-    Modal,
-    Platform,
-    SafeAreaView,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  Alert,
+  Animated,
+  Modal,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from "react-native";
 import { COLORS } from "../theme/colors";
 
@@ -188,7 +188,7 @@ const onChangeDate = (event:any, selectedDate:any) => {
 ////////////////////////////////////////////////
 
 const fetchPaymentSheetParams = async () => {
-const response = await fetch("http://192.168.100.36:5000/create-payment-intent",{
+const response = await fetch("https://tailorverse.onrender.com/create-payment-intent",{
 method:"POST",
 headers:{ "Content-Type":"application/json" },
 body:JSON.stringify({ amount:Number(price) })
